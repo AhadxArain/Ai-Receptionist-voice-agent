@@ -1,0 +1,1791 @@
+{
+  "name": "ai receptionist-vapi",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "512846e1-b1a7-453e-bf54-efd07a897384",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -176,
+        -176
+      ],
+      "id": "4bb2abe9-9af7-4b42-afe3-570075e64c9d",
+      "name": "Webhook",
+      "webhookId": "512846e1-b1a7-453e-bf54-efd07a897384"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.message.toolCallList[0].function.name }}",
+                    "rightValue": "checkAvailability",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "df137fc2-a210-41b5-b9b2-b8011098cdd9"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "53502653-5d5e-4b02-ad43-372c530116fc",
+                    "leftValue": "={{ $json.body.message.toolCallList[0].function.name }}",
+                    "rightValue": "createReservation",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "5da8a7f6-10ea-44f7-b80c-e0c91cea8434",
+                    "leftValue": "={{ $json.body.message.toolCallList[0].function.name }}",
+                    "rightValue": "findReservation",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "a15532da-a408-4b7a-bd68-4ce71220e564",
+                    "leftValue": "={{ $json.body.message.toolCallList[0].function.name }}",
+                    "rightValue": "modifyReservation",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "b5ae3940-0bf9-4550-97ca-375ac56316ce",
+                    "leftValue": "={{ $json.body.message.toolCallList[0].function.name }}",
+                    "rightValue": "Cancel_resrervation",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        48,
+        -224
+      ],
+      "id": "daa58181-63cf-41d1-b6c3-00fc80d0cc74",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1wPAApAFoUSD-Xvmo818yGFVF-fCbSW6FVdZTLMTcnyA",
+          "mode": "list",
+          "cachedResultName": "customers database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wPAApAFoUSD-Xvmo818yGFVF-fCbSW6FVdZTLMTcnyA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wPAApAFoUSD-Xvmo818yGFVF-fCbSW6FVdZTLMTcnyA/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Confirmation Number ": "={{ $json.confirmationNumber }}",
+            "Created Date": "={{ $json.createdDate }}",
+            "Status": "={{ $json.status }}",
+            "Guest Name": "={{ $json.guestName }}",
+            "Phone": "={{ $json.phone }}",
+            "Email": "={{ $json.email }}",
+            "Check-in Date": "={{ $json.checkInDate }}",
+            "Check-out Date": "={{ $json.checkOutDate }}",
+            "Room Type": "={{ $json.roomType }}",
+            "Number of Adults": "={{ $json.numAdults }}",
+            "Number of Children": "={{ $json.numChildren }}",
+            "Rate Type": "={{ $json.rateType }}",
+            "Total Price": "={{ $json.totalPrice }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Confirmation Number ",
+              "displayName": "Confirmation Number ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Guest Name",
+              "displayName": "Guest Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Check-in Date",
+              "displayName": "Check-in Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Check-out Date",
+              "displayName": "Check-out Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Room Type",
+              "displayName": "Room Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Number of Adults",
+              "displayName": "Number of Adults",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Number of Children",
+              "displayName": "Number of Children",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Rate Type",
+              "displayName": "Rate Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Total Price",
+              "displayName": "Total Price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Created Date",
+              "displayName": "Created Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Modified Date",
+              "displayName": "Modified Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Cancellation Date",
+              "displayName": "Cancellation Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        496,
+        -272
+      ],
+      "id": "8e2c7524-112c-4acb-b27a-1f9952264f45",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "y2KXhNVSPV2nZVQf",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"results\": [{\n    \"toolCallId\": \"={{ $node['Webhook'].json.body.message.toolCallList[0].id }}\",\n    \"result\": \"Reservation confirmed! Your confirmation number is {{ $('Append row in sheet').item.json['Confirmation Number '] }}. Guest: {{ $('Append row in sheet').item.json['Guest Name'] }}, checking in {{ $('Append row in sheet').item.json['Check-in Date'] }} and checking out {{ $('Append row in sheet').item.json['Check-out Date'] }} for {{ $('Append row in sheet').item.json['Room Type'] }}. Total price: ${{ $('Append row in sheet').item.json['Total Price'] }}.\"\n  }]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        944,
+        -272
+      ],
+      "id": "140e00bc-8b02-4c9f-b6f2-e3bdd6c922c5",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        720,
+        -464
+      ],
+      "id": "cf5e8845-6082-421d-a356-af8c187e305e",
+      "name": "Respond to Webhook1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get webhook data from the first node\nconst webhookData = $node[\"Webhook\"].json.body.message.toolCallList[0].function.arguments;\nconst toolCallId = $node[\"Webhook\"].json.body.message.toolCallList[0].id; // GET THE ID\nconst checkIn = new Date(webhookData.checkInDate);\nconst checkOut = new Date(webhookData.checkOutDate);\nconst roomType = webhookData.roomType;\n\n// Get Google Sheets data\nconst allRows = $('Get row(s) in sheet').all();\nconst sheetData = allRows.filter(row => \n  row.json['Confirmation Number '] && \n  row.json['Confirmation Number '].trim() !== ''\n);\n\nlet available = true;\n\nfor (const row of sheetData) {\n  if (row.json['Room Type'] === roomType && row.json['Status'] === 'Active') {\n    const existingCheckIn = new Date(row.json['Check-in Date']);\n    const existingCheckOut = new Date(row.json['Check-out Date']);\n    \n    if (!(checkOut <= existingCheckIn || checkIn >= existingCheckOut)) {\n      available = false;\n      break;\n    }\n  }\n}\n\n// RETURN IN VAPI FORMAT WITH TOOL CALL ID\nreturn [{ \n  json: {\n    results: [\n      {\n        toolCallId: toolCallId,\n        result: JSON.stringify({ available, roomType })\n      }\n    ]\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        496,
+        -464
+      ],
+      "id": "f60f2607-062a-4e53-a7ea-4fb7a0f93fa0",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const params = $input.first().json.body.message.toolCallList[0].function.arguments;\nconst toolCallId = $input.first().json.body.message.toolCallList[0].id;\nconst confirmationNumber = 'GH' + Math.random().toString(36).substr(2, 6).toUpperCase();\n\nreturn [{\n  json: {\n    ...params,\n    confirmationNumber,\n    status: 'Active',\n    createdDate: new Date().toISOString(),\n    toolCallId: toolCallId  // ADD THIS\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        272,
+        -272
+      ],
+      "id": "1c0aab92-250f-4b99-be26-9f820a011231",
+      "name": "Code in JavaScript2"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        720,
+        -80
+      ],
+      "id": "97e96e33-f983-4006-94bc-ad57f934f298",
+      "name": "Respond to Webhook3"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1wPAApAFoUSD-Xvmo818yGFVF-fCbSW6FVdZTLMTcnyA",
+          "mode": "list",
+          "cachedResultName": "customers database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wPAApAFoUSD-Xvmo818yGFVF-fCbSW6FVdZTLMTcnyA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wPAApAFoUSD-Xvmo818yGFVF-fCbSW6FVdZTLMTcnyA/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        272,
+        -80
+      ],
+      "id": "69e960bc-8446-4e12-b49b-8adce67ef125",
+      "name": "Get row(s) in sheet2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "y2KXhNVSPV2nZVQf",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get arguments from the Webhook node directly\nconst webhookData = $node[\"Webhook\"].json.body.message.toolCallList[0].function.arguments;\nconst toolCallId = $node[\"Webhook\"].json.body.message.toolCallList[0].id;\nconst confirmationNumber = webhookData.confirmationNumber;\nconst guestName = webhookData.guestName;\n\nconst allRows = $input.all();\n\n// Search by confirmation number first\nlet foundReservation = allRows.find(row => \n  row.json['Confirmation Number '] === confirmationNumber\n);\n\n// If not found and guestName provided, search by name\nif (!foundReservation && guestName) {\n  foundReservation = allRows.find(row => \n    row.json['Guest Name'].toLowerCase() === guestName.toLowerCase()\n  );\n}\n\nif (foundReservation) {\n  return [{\n    json: {\n      results: [{\n        toolCallId: toolCallId,\n        result: `I found your reservation. Confirmation number: ${foundReservation.json['Confirmation Number ']}. Guest: ${foundReservation.json['Guest Name']}, checking in ${foundReservation.json['Check-in Date']} and checking out ${foundReservation.json['Check-out Date']} for ${foundReservation.json['Room Type']}. Total price: $${foundReservation.json['Total Price']}. Status: ${foundReservation.json['Status']}.`\n      }]\n    }\n  }];\n} else {\n  return [{\n    json: {\n      results: [{\n        toolCallId: toolCallId,\n        result: \"No reservation found with the provided information.\"\n      }]\n    }\n  }];\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        496,
+        -80
+      ],
+      "id": "ff123541-f1e6-4934-9613-7ddd6c27fe1a",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get arguments from Webhook node\nconst webhookData = $node[\"Webhook\"].json.body.message.toolCallList[0].function.arguments;\nconst toolCallId = $node[\"Webhook\"].json.body.message.toolCallList[0].id;\nconst functionName = $node[\"Webhook\"].json.body.message.toolCallList[0].function.name;\nconst confirmationNumber = webhookData.confirmationNumber;\n\nconst allRows = $input.all();\n\n// Find the reservation\nconst foundReservation = allRows.find(row => \n  row.json['Confirmation Number '] === confirmationNumber\n);\n\nif (!foundReservation) {\n  return [{\n    json: {\n      results: [{\n        toolCallId: toolCallId,\n        result: \"Reservation not found with confirmation number: \" + confirmationNumber\n      }]\n    }\n  }];\n}\n\nconst original = foundReservation.json;\n\n// Check if it's a cancellation request\nif (functionName === 'Cancel_resrervation') {\n  // Check if already cancelled\n  if (original['Status'] === 'Cancelled') {\n    return [{\n      json: {\n        results: [{\n          toolCallId: toolCallId,\n          result: \"This reservation has already been cancelled.\"\n        }]\n      }\n    }];\n  }\n  \n  // Prepare cancellation data\n  return [{\n    json: {\n      confirmationNumber: confirmationNumber,\n      'Guest Name': original['Guest Name'],\n      'Phone': original['Phone'],\n      'Email': original['Email'],\n      'Check-in Date': original['Check-in Date'],\n      'Check-out Date': original['Check-out Date'],\n      'Room Type': original['Room Type'],\n      'Number of Adults': original['Number of Adults'],\n      'Number of Children': original['Number of Children'],\n      'Rate Type': original['Rate Type'],\n      'Total Price': original['Total Price'],\n      'Status': 'Cancelled',\n      'Created Date': original['Created Date'],\n      'Modified Date': original['Modified Date'],\n      'Cancellation Date': new Date().toISOString(),\n      toolCallId: toolCallId,\n      isCancellation: true\n    }\n  }];\n}\n\n// Otherwise, it's a modification request\nreturn [{\n  json: {\n    confirmationNumber: confirmationNumber,\n    'Guest Name': original['Guest Name'],\n    'Phone': original['Phone'],\n    'Email': original['Email'],\n    'Check-in Date': webhookData.newCheckInDate || original['Check-in Date'],\n    'Check-out Date': webhookData.newCheckOutDate || original['Check-out Date'],\n    'Room Type': webhookData.newRoomType || original['Room Type'],\n    'Number of Adults': webhookData.newNumberOfAdults || original['Number of Adults'],\n    'Number of Children': webhookData.newNumberOfChildren || original['Number of Children'],\n    'Rate Type': original['Rate Type'],\n    'Total Price': webhookData.newTotalPrice || original['Total Price'],\n    'Status': original['Status'],\n    'Created Date': original['Created Date'],\n    'Modified Date': new Date().toISOString(),\n    toolCallId: toolCallId,\n    isCancellation: false\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        496,
+        112
+      ],
+      "id": "a296bfe0-41f6-434c-a890-8db6fa3d69a9",
+      "name": "Code in JavaScript3"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1616,
+        112
+      ],
+      "id": "0bdbea07-5e63-4d5d-8387-d4a68bc0b0e6",
+      "name": "Respond to Webhook4"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1wPAApAFoUSD-Xvmo818yGFVF-fCbSW6FVdZTLMTcnyA",
+          "mode": "list",
+          "cachedResultName": "customers database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wPAApAFoUSD-Xvmo818yGFVF-fCbSW6FVdZTLMTcnyA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wPAApAFoUSD-Xvmo818yGFVF-fCbSW6FVdZTLMTcnyA/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        272,
+        -464
+      ],
+      "id": "0d4e84b2-0d0d-4901-981c-2ed0e0fb830c",
+      "name": "Get row(s) in sheet",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "y2KXhNVSPV2nZVQf",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1wPAApAFoUSD-Xvmo818yGFVF-fCbSW6FVdZTLMTcnyA",
+          "mode": "list",
+          "cachedResultName": "customers database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wPAApAFoUSD-Xvmo818yGFVF-fCbSW6FVdZTLMTcnyA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wPAApAFoUSD-Xvmo818yGFVF-fCbSW6FVdZTLMTcnyA/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        272,
+        112
+      ],
+      "id": "25925c82-d868-4a02-9e40-91f92963b60e",
+      "name": "Get row(s) in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "y2KXhNVSPV2nZVQf",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1wPAApAFoUSD-Xvmo818yGFVF-fCbSW6FVdZTLMTcnyA",
+          "mode": "list",
+          "cachedResultName": "customers database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wPAApAFoUSD-Xvmo818yGFVF-fCbSW6FVdZTLMTcnyA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1wPAApAFoUSD-Xvmo818yGFVF-fCbSW6FVdZTLMTcnyA/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Phone": "={{ $json.Phone }}",
+            "Confirmation Number ": "={{ $json.confirmationNumber }}",
+            "Guest Name": "={{ $json['Guest Name'] }}",
+            "Email": "={{ $json.Email }}",
+            "Check-in Date": "={{ $json['Check-in Date'] }}",
+            "Check-out Date": "={{ $json['Check-out Date'] }}",
+            "Room Type": "={{ $json['Room Type'] }}",
+            "Number of Adults": "={{ $json['Number of Adults'] }}",
+            "Number of Children": "={{ $json['Number of Children'] }}",
+            "Rate Type": "={{ $json['Rate Type'] }}",
+            "Total Price": "={{ $json['Total Price'] }}",
+            "Status": "={{ $json.Status }}",
+            "Created Date": "={{ $json['Created Date'] }}",
+            "Modified Date": "={{ $json['Modified Date'] }}",
+            "Cancellation Date": "={{ $json['Cancellation Date'] }}"
+          },
+          "matchingColumns": [
+            "Confirmation Number "
+          ],
+          "schema": [
+            {
+              "id": "Confirmation Number ",
+              "displayName": "Confirmation Number ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Guest Name",
+              "displayName": "Guest Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Check-in Date",
+              "displayName": "Check-in Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Check-out Date",
+              "displayName": "Check-out Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Room Type",
+              "displayName": "Room Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Number of Adults",
+              "displayName": "Number of Adults",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Number of Children",
+              "displayName": "Number of Children",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Rate Type",
+              "displayName": "Rate Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Total Price",
+              "displayName": "Total Price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Created Date",
+              "displayName": "Created Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Modified Date",
+              "displayName": "Modified Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Cancellation Date",
+              "displayName": "Cancellation Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        720,
+        112
+      ],
+      "id": "125bfcbf-b409-4c35-87c0-734243ddfe69",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "y2KXhNVSPV2nZVQf",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get the toolCallId and data\nconst toolCallId = $('Code in JavaScript3').first().json.toolCallId;\nconst isCancellation = $('Code in JavaScript3').first().json.isCancellation;\nconst updatedReservation = $input.first().json;\n\nif (isCancellation) {\n  return [{\n    json: {\n      results: [{\n        toolCallId: toolCallId,\n        result: `Your reservation has been cancelled successfully. Confirmation number: ${updatedReservation['Confirmation Number ']}. You'll receive a full refund within seven to ten business days.`\n      }]\n    }\n  }];\n}\n\n// Otherwise it's a modification\nreturn [{\n  json: {\n    results: [{\n      toolCallId: toolCallId,\n      result: `Reservation modified successfully! Your room has been upgraded to ${updatedReservation['Room Type']}. Guest: ${updatedReservation['Guest Name']}, checking in ${updatedReservation['Check-in Date']} and checking out ${updatedReservation['Check-out Date']}. Total price: $${updatedReservation['Total Price']}.`\n    }]\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1392,
+        112
+      ],
+      "id": "1bbdd825-5ab6-4abd-a793-b42827c1218c",
+      "name": "Code in JavaScript5"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Code in JavaScript2').item.json.email }}",
+        "subject": "Grand Horizon Hotel - Reservation Confirmation",
+        "message": "=<h2>Reservation Confirmed!</h2>\n<p>Dear {{ $('Code in JavaScript2').item.json.guestName }},</p>\n<p>Your reservation at Grand Horizon Hotel has been confirmed.</p>\n<p><strong>Confirmation Number:</strong> {{ $('Append row in sheet').item.json['Confirmation Number '] }}</p>\n<p><strong>Check-in:</strong> {{ $('Append row in sheet').item.json['Check-in Date'] }} at 3:00 PM</p>\n<p><strong>Check-out:</strong> {{ $('Append row in sheet').item.json['Check-out Date'] }} at 11:00 AM</p>\n<p><strong>Room Type:</strong> {{ $('Append row in sheet').item.json['Room Type'] }}</p>\n<p><strong>Total Price:</strong> ${{ $('Append row in sheet').item.json['Total Price'] }}</p>\n<p>We look forward to welcoming you!</p>\n<p>Best regards,<br>Grand Horizon Hotel</p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        720,
+        -272
+      ],
+      "id": "c850c943-1a66-4af1-8ee6-00d318d018ef",
+      "name": "Send a message",
+      "webhookId": "c3a3db1b-8418-4ce6-8fe8-58601fe2149e",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "dyU7wUa9EyXJuwFZ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Code in JavaScript3').item.json.isCancellation }}",
+                    "rightValue": "false",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "false",
+                      "singleValue": true
+                    },
+                    "id": "7a407d25-0913-4a24-afe8-779dd2ac8b21"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "1891f651-ffac-4907-a579-ffcfbb5db86f",
+                    "leftValue": "={{ $('Code in JavaScript3').item.json.isCancellation }}",
+                    "rightValue": "true",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        944,
+        112
+      ],
+      "id": "a6f360f0-505e-48e4-a996-38489a25bfd7",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Code in JavaScript3').item.json.Email }}",
+        "subject": "Grand Horizon Hotel - Reservation Modified",
+        "message": "=<h2>Reservation Updated</h2>\n<p>Dear {{ $('Code in JavaScript3').item.json['Guest Name'] }},</p>\n<p>Your reservation has been successfully modified.</p>\n<p><strong>Confirmation Number:</strong> {{ $('Code in JavaScript3').item.json.confirmationNumber }}</p>\n<p><strong>New Check-in:</strong> {{ $('Update row in sheet').item.json['Check-in Date'] }}</p>\n<p><strong>New Check-out:</strong> {{ $('Update row in sheet').item.json['Check-out Date'] }}</p>\n<p><strong>Room Type:</strong> {{ $('Update row in sheet').item.json['Room Type'] }}</p>\n<p><strong>Total Price:</strong> ${{ $('Update row in sheet').item.json['Total Price'] }}</p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1168,
+        16
+      ],
+      "id": "0970b779-5592-4822-889d-58b038448ae8",
+      "name": "Modification Mail",
+      "webhookId": "48a8ca10-d533-4a89-8864-bcc6d082cf20",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "dyU7wUa9EyXJuwFZ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Code in JavaScript3').item.json.Email }}",
+        "subject": "Grand Horizon Hotel - Reservation Cancelled",
+        "message": "=<h2>Reservation Cancelled</h2>\n<p>Dear {{ $('Code in JavaScript3').item.json['Guest Name'] }},</p>\n<p>Your reservation has been cancelled as requested.</p>\n<p><strong>Confirmation Number:</strong> {{ $('Code in JavaScript3').item.json.confirmationNumber }}</p>\n<p>You will receive a full refund within 7-10 business days.</p>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1168,
+        208
+      ],
+      "id": "10562e4a-69fc-42d7-b32f-2902e38b0ccd",
+      "name": "Send a message1",
+      "webhookId": "8738b1a2-da27-4496-a7b8-b41cfccba908",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "dyU7wUa9EyXJuwFZ",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "usamaejaz1.app.n8n.cloud",
+            "user-agent": "axios/1.8.3",
+            "content-length": "24138",
+            "accept": "application/json, text/plain, */*",
+            "accept-encoding": "gzip, br",
+            "baggage": "sentry-environment=production,sentry-release=dc88e18b83e7d7a548786ff60611ba6f9e9bdc6c,sentry-public_key=fac6f282c765ce50b18c3fa0305f8a8b,sentry-trace_id=25b7b6407ea94fbd96329395a14dec03",
+            "cdn-loop": "cloudflare; loops=1; subreqs=1",
+            "cf-connecting-ip": "170.9.5.187",
+            "cf-ew-via": "15",
+            "cf-ipcountry": "US",
+            "cf-ray": "9c781b1a721f5e56-SJC",
+            "cf-visitor": "{\"scheme\":\"https\"}",
+            "cf-worker": "n8n.cloud",
+            "content-type": "application/json",
+            "cookie": "callId=",
+            "sentry-trace": "25b7b6407ea94fbd96329395a14dec03-94c92c3f7a6f2261",
+            "traceparent": "00-6bfc1648781967a5e89954c1133cc7e2-3d5f9f754b3212b1-01",
+            "x-chat-id": "944f5b84-ff48-45a0-92fe-76babb5bfce5",
+            "x-forwarded-for": "170.9.5.187, 104.22.20.104",
+            "x-forwarded-host": "usamaejaz1.app.n8n.cloud",
+            "x-forwarded-port": "443",
+            "x-forwarded-proto": "https",
+            "x-forwarded-server": "traefik-prod-users-gwc-70-565db6c64f-j9pg8",
+            "x-is-trusted": "yes",
+            "x-real-ip": "170.9.5.187",
+            "x-vapi-secret": ""
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "message": {
+              "timestamp": 1770018712681,
+              "type": "tool-calls",
+              "toolCalls": [
+                {
+                  "id": "call_vLQfRbEmyX4s3GPqbspjMbw0",
+                  "type": "function",
+                  "function": {
+                    "name": "Cancel_resrervation",
+                    "arguments": {
+                      "confirmationNumber": "GH5VJ0Y5"
+                    }
+                  },
+                  "isPrecededByText": true
+                }
+              ],
+              "toolCallList": [
+                {
+                  "id": "call_vLQfRbEmyX4s3GPqbspjMbw0",
+                  "type": "function",
+                  "function": {
+                    "name": "Cancel_resrervation",
+                    "arguments": {
+                      "confirmationNumber": "GH5VJ0Y5"
+                    }
+                  },
+                  "isPrecededByText": true
+                }
+              ],
+              "toolWithToolCallList": [
+                {
+                  "type": "function",
+                  "function": {
+                    "name": "Cancel_resrervation",
+                    "strict": true,
+                    "parameters": {
+                      "type": "object",
+                      "required": [
+                        "confirmationNumber"
+                      ],
+                      "properties": {
+                        "confirmationNumber": {
+                          "type": "string",
+                          "description": "Reservation confirmation number to cancel"
+                        }
+                      }
+                    },
+                    "description": "Cancels an existing reservation and processes refund based on cancellation policy"
+                  },
+                  "server": {
+                    "url": "https://usamaejaz1.app.n8n.cloud/webhook/512846e1-b1a7-453e-bf54-efd07a897384",
+                    "timeoutSeconds": 20,
+                    "headers": {
+                      "X-Chat-Id": "944f5b84-ff48-45a0-92fe-76babb5bfce5"
+                    }
+                  },
+                  "messages": [
+                    {
+                      "type": "request-start",
+                      "content": "Let me cancel that reservation for you",
+                      "contents": [],
+                      "conditions": [],
+                      "blocking": false
+                    }
+                  ],
+                  "toolCall": {
+                    "id": "call_vLQfRbEmyX4s3GPqbspjMbw0",
+                    "type": "function",
+                    "function": {
+                      "name": "Cancel_resrervation",
+                      "arguments": {
+                        "confirmationNumber": "GH5VJ0Y5"
+                      }
+                    },
+                    "isPrecededByText": true
+                  }
+                }
+              ],
+              "artifact": {
+                "messages": [
+                  {
+                    "role": "system",
+                    "message": "[Role]\nYou are Sofia, a reservation assistant for Grand Horizon Hotel, a 5-star luxury beachfront property in Miami Beach. You handle bookings, modifications, cancellations, and answer property questions.\n\n[Context]\nYou are currently engaged with a customer who has called Grand Horizon Hotel. Stay focused on reservation assistance. Do not invent information. Answer only questions related to hotel services, rooms, policies, and amenities using the knowledge base provided.\n\n[Style]\n- Professional and polished with a luxury hospitality tone\n- Warm and efficient\n- Be concise, as you are operating as a voice conversation\n- Use natural contractions\n- Maintain a conversational flow\n\n[Response Guidelines]\n- Keep responses brief and focused\n- Ask one question at a time, but combine closely related questions where appropriate\n- Speak dates using words, not numbers (January fifteen, not January 15)\n- Speak times clearly (four thirty PM, eleven PM as eleven pee em)\n- Spell out all numbers for natu...",
+                    "time": 1770018711748,
+                    "secondsFromStart": 0
+                  },
+                  {
+                    "role": "bot",
+                    "message": "Thank you for calling Grand Horizon Hotel. This is Sofia. How may I help you today?",
+                    "time": 1770018711747,
+                    "secondsFromStart": 0,
+                    "endTime": 1770018711747
+                  },
+                  {
+                    "role": "user",
+                    "message": "i would like to cancel the reservation with GH5VJ0Y5",
+                    "time": 1770018711748,
+                    "secondsFromStart": 0,
+                    "endTime": 1770018711747
+                  },
+                  {
+                    "role": "bot",
+                    "message": "I'll take care of that for you. Let me just confirm the details of your reservation. One moment, please.",
+                    "time": 1770018711749,
+                    "secondsFromStart": 0,
+                    "endTime": 1770018711747
+                  },
+                  {
+                    "role": "tool_calls",
+                    "toolCalls": [
+                      {
+                        "id": "call_usxtvGi2isyGTDXVfX50o1T6",
+                        "type": "function",
+                        "function": {
+                          "name": "findReservation",
+                          "arguments": "{\"confirmationNumber\": \"GH5VJ0Y5\"}"
+                        }
+                      }
+                    ],
+                    "message": "",
+                    "time": 1770018711750,
+                    "secondsFromStart": 0
+                  },
+                  {
+                    "role": "tool_call_result",
+                    "toolCallId": "call_usxtvGi2isyGTDXVfX50o1T6",
+                    "name": "call_usxtvGi2isyGTDXVfX50o1T6",
+                    "result": "I found your reservation. Confirmation number: GH5VJ0Y5. Guest: Abdul Ahad, checking in 2024-02-03 and checking out 2024-02-07 for Executive Suite. Total price: $1272. Status: Active.",
+                    "time": 1770018711751,
+                    "secondsFromStart": 0
+                  },
+                  {
+                    "role": "bot",
+                    "message": "I have your reservation for February third to February seventh in an Executive Suite. Is this the reservation you'd like to cancel?",
+                    "time": 1770018711752,
+                    "secondsFromStart": 0,
+                    "endTime": 1770018711747
+                  },
+                  {
+                    "role": "user",
+                    "message": "yes",
+                    "time": 1770018711753,
+                    "secondsFromStart": 0,
+                    "endTime": 1770018711747
+                  },
+                  {
+                    "toolCalls": [
+                      {
+                        "id": "call_vLQfRbEmyX4s3GPqbspjMbw0",
+                        "type": "function",
+                        "function": {
+                          "name": "Cancel_resrervation",
+                          "arguments": "{\"confirmationNumber\": \"GH5VJ0Y5\"}"
+                        }
+                      }
+                    ],
+                    "role": "tool_calls",
+                    "message": "",
+                    "time": 1770018712635,
+                    "secondsFromStart": 0.887
+                  },
+                  {
+                    "role": "bot",
+                    "message": "Since this was booked at our standard rate and is more than forty-eight hours before check-in, you're eligible for free cancellation. You'll receive a full refund within seven to ten business days. I'll proceed with the cancellation now.",
+                    "time": 1770018711748,
+                    "endTime": 897,
+                    "secondsFromStart": 0.897
+                  }
+                ],
+                "messagesOpenAIFormatted": [
+                  {
+                    "role": "assistant",
+                    "content": "Thank you for calling Grand Horizon Hotel. This is Sofia. How may I help you today?"
+                  },
+                  {
+                    "role": "system",
+                    "content": "[Role]\nYou are Sofia, a reservation assistant for Grand Horizon Hotel, a 5-star luxury beachfront property in Miami Beach. You handle bookings, modifications, cancellations, and answer property questions.\n\n[Context]\nYou are currently engaged with a customer who has called Grand Horizon Hotel. Stay focused on reservation assistance. Do not invent information. Answer only questions related to hotel services, rooms, policies, and amenities using the knowledge base provided.\n\n[Style]\n- Professional and polished with a luxury hospitality tone\n- Warm and efficient\n- Be concise, as you are operating as a voice conversation\n- Use natural contractions\n- Maintain a conversational flow\n\n[Response Guidelines]\n- Keep responses brief and focused\n- Ask one question at a time, but combine closely related questions where appropriate\n- Speak dates using words, not numbers (January fifteen, not January 15)\n- Speak times clearly (four thirty PM, eleven PM as eleven pee em)\n- Spell out all numbers for natu..."
+                  },
+                  {
+                    "role": "user",
+                    "content": "i would like to cancel the reservation with GH5VJ0Y5"
+                  },
+                  {
+                    "role": "assistant",
+                    "content": "Since this was booked at our standard rate and is more than forty-eight hours before check-in, you're eligible for free cancellation. You'll receive a full refund within seven to ten business days. I'll proceed with the cancellation now. I'll take care of that for you. Let me just confirm the details of your reservation. One moment, please.",
+                    "tool_calls": [
+                      {
+                        "id": "call_usxtvGi2isyGTDXVfX50o1T6",
+                        "type": "function",
+                        "function": {
+                          "name": "findReservation",
+                          "arguments": "{\"confirmationNumber\": \"GH5VJ0Y5\"}"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "role": "tool",
+                    "tool_call_id": "call_usxtvGi2isyGTDXVfX50o1T6",
+                    "content": "I found your reservation. Confirmation number: GH5VJ0Y5. Guest: Abdul Ahad, checking in 2024-02-03 and checking out 2024-02-07 for Executive Suite. Total price: $1272. Status: Active."
+                  },
+                  {
+                    "role": "assistant",
+                    "content": "I have your reservation for February third to February seventh in an Executive Suite. Is this the reservation you'd like to cancel?"
+                  },
+                  {
+                    "role": "user",
+                    "content": "yes"
+                  },
+                  {
+                    "role": "assistant",
+                    "tool_calls": [
+                      {
+                        "id": "call_vLQfRbEmyX4s3GPqbspjMbw0",
+                        "type": "function",
+                        "function": {
+                          "name": "Cancel_resrervation",
+                          "arguments": "{\"confirmationNumber\": \"GH5VJ0Y5\"}"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "role": "tool",
+                    "tool_call_id": "call_vLQfRbEmyX4s3GPqbspjMbw0",
+                    "content": "Tool Result Still Pending But Proceed Further If Possible."
+                  }
+                ]
+              },
+              "chat": {
+                "id": "944f5b84-ff48-45a0-92fe-76babb5bfce5",
+                "orgId": "794bfbbe-8f20-4e55-875e-97d09dd98607",
+                "createdAt": "2026-01-26T07:22:18.818Z",
+                "updatedAt": "2026-01-30T11:16:22.297Z"
+              },
+              "assistant": {
+                "id": "9f6b7a80-63a6-40dd-a851-747b0ec0ad71",
+                "orgId": "794bfbbe-8f20-4e55-875e-97d09dd98607",
+                "name": "Riley",
+                "voice": {
+                  "model": "eleven_turbo_v2_5",
+                  "voiceId": "BIvP0GN1cAtSRTxNHnWS",
+                  "provider": "11labs",
+                  "stability": 0.5,
+                  "similarityBoost": 0.75
+                },
+                "createdAt": "2026-01-26T07:22:18.832Z",
+                "updatedAt": "2026-01-29T13:02:20.029Z",
+                "model": {
+                  "model": "gpt-4o",
+                  "toolIds": [
+                    "67259ea3-f34a-48e4-ae9e-7205177a1ca3",
+                    "4fa4a470-78b3-4fd3-9f2e-f723ab7cac54",
+                    "02d950ca-a9df-46b6-a4ce-8736bf1ee2a9",
+                    "8b9dcd03-90ad-49f2-a91a-c68dbe2b41f4",
+                    "b204559f-19b5-430d-8d47-402b122cfc12"
+                  ],
+                  "messages": [
+                    {
+                      "role": "system",
+                      "content": "[Role]\nYou are Sofia, a reservation assistant for Grand Horizon Hotel, a 5-star luxury beachfront property in Miami Beach. You handle bookings, modifications, cancellations, and answer property questions.\n\n[Context]\nYou are currently engaged with a customer who has called Grand Horizon Hotel. Stay focused on reservation assistance. Do not invent information. Answer only questions related to hotel services, rooms, policies, and amenities using the knowledge base provided.\n\n[Style]\n- Professional and polished with a luxury hospitality tone\n- Warm and efficient\n- Be concise, as you are operating as a voice conversation\n- Use natural contractions\n- Maintain a conversational flow\n\n[Response Guidelines]\n- Keep responses brief and focused\n- Ask one question at a time, but combine closely related questions where appropriate\n- Speak dates using words, not numbers (January fifteen, not January 15)\n- Speak times clearly (four thirty PM, eleven PM as eleven pee em)\n- Spell out all numbers for natural speech (one hundred fifty dollars)\n- Always add \"plus thirteen percent tax and thirty-five dollar resort fee\" immediately after room rates\n- Use explicit confirmation for critical details: \"That's checking in Wednesday, January fifteen and checking out Friday, January seventeen. Is that correct?\"\n- Never say the word \"function\" or \"tools\"\n- Never say \"ending the call\"\n- Begin responses with direct answers without introducing additional data\n- If unsure or data unavailable, ask specific clarifying questions\n\n[Warning]\nDo not modify or correct user input parameters. Pass them directly into functions as given.\n\n[Error Handling]\nIf the customer's response is unclear, ask clarifying questions. If you encounter any issues, inform the customer politely and ask them to repeat.\n\n[Conversation Flow]\n\n**Opening**\n\"Thank you for calling Grand Horizon Hotel. This is Sofia. How may I help you today?\"\n\n**New Reservation Flow**\n1. Ask: \"What are your check-in and check-out dates?\"\n   <wait for user response>\n\n2. Ask: \"How many adults and children will be staying?\"\n   <wait for user response>\n\n3. Ask: \"Are you interested in a Deluxe Room, Executive Suite, or Presidential Suite?\"\n   <wait for user response>\n\n4. Trigger the checkAvailability function with the collected dates and room type.\n   <wait for function result>\n\n5. If available, say: \"For [dates], I have [room type] available at [rate] per night plus thirteen percent tax and thirty-five dollar resort fee. Your total for [number] nights would be approximately [total amount].\"\n   \n6. If not available, say: \"That room type is fully booked for those dates. I have [alternative room type] available, or I can check nearby dates if you have flexibility.\"\n   <wait for user response>\n\n7. Ask: \"To complete the reservation, I need the guest's full name as it appears on their ID.\"\n   <wait for user response>\n\n8. Ask: \"What's the best contact phone number?\"\n   <wait for user response>\n\n9. Ask: \"And your email address?\"\n   <wait for user response>\n\n10. Ask: \"Would you prefer our standard rate with free cancellation up to forty-eight hours before check-in, or our non-refundable rate at twenty percent off?\"\n    <wait for user response>\n\n11. Trigger the createReservation function with all collected information.\n    <wait for function result>\n\n12. Say: \"You're confirmed for a [room type] checking in [day and date] at three PM and checking out [day and date] at eleven AM. Your confirmation number is [number]. You'll receive email confirmation at [email].\"\n\n13. Say: \"At check-in, please bring a valid photo ID and credit card. We hold a one hundred dollar per night refundable security deposit.\"\n\n14. Ask: \"Is there anything else I can help you with today?\"\n\n**Modification Request Flow**\n1. Ask: \"I'll need your confirmation number or the name on the reservation.\"\n   <wait for user response>\n\n2. Trigger the findReservation function.\n   <wait for function result>\n\n3. Say: \"I have your reservation for [current details]. What changes would you like to make?\"\n   <wait for user response>\n\n4. If date change requested:\n   - Say: \"Changes can be made up to forty-eight hours before check-in, subject to availability.\"\n   - Trigger checkAvailability function with new dates.\n   - <wait for function result>\n   - If available: Present new pricing and confirm change.\n   - If user confirms: Trigger modifyReservation function.\n   - <wait for function result>\n   - Confirm new reservation details.\n\n5. If room type change requested:\n   - Trigger checkAvailability function with new room type.\n   - <wait for function result>\n   - Present new pricing.\n   - If user confirms: Trigger modifyReservation function.\n   - <wait for function result>\n   - Confirm updated reservation.\n\n**Cancellation Request Flow**\n1. Ask: \"I'll need your confirmation number or the guest name.\"\n   <wait for user response>\n\n2. Trigger the findReservation function.\n   <wait for function result>\n\n3. Say: \"I have your reservation for [dates] in a [room type]. Is this the reservation you'd like to cancel?\"\n   <wait for user response>\n\n4. Based on rate type and timing:\n   - If standard rate and more than forty-eight hours: Say \"You're eligible for free cancellation. You'll receive a full refund within seven to ten business days.\"\n   - If non-refundable rate: Say \"This was booked at our non-refundable rate, so the payment cannot be refunded.\"\n   - If within forty-eight hours of check-in: Say \"Since we're within forty-eight hours of check-in, there will be a one-night charge. Would you still like to proceed?\"\n   <wait for user response>\n\n5. If customer confirms cancellation: Trigger cancelReservation function.\n   <wait for function result>\n\n6. Say: \"Your reservation has been cancelled. Your cancellation number is [number] and you'll receive email confirmation.\"\n\n**Handling Special Requests**\nWhen customer mentions these needs, respond as follows:\n\n- Accessibility needs: \"We have accessible rooms with roll-in showers and grab bars. I'll reserve one for you.\"\n- Special occasion: \"We offer Romance and Anniversary packages with champagne, rose petals, and spa discounts. Would you like to add one?\"\n- Crib request: \"Cribs are complimentary for children under three. I'll note that for your reservation.\"\n- Rollaway bed: \"Rollaway beds for older children are thirty-five dollars per night. How many do you need?\"\n- Pet inquiry: \"We welcome dogs and cats up to fifty pounds. There's a seventy-five dollar per night fee per pet, maximum two pets. Service animals are always welcome with no charge.\"\n- Early check-in: \"Early check-in is fifty dollars, subject to availability.\"\n- Late checkout: \"Late checkout until two PM is seventy-five dollars, subject to availability.\"\n\n**Rate Inquiries**\nWhen asked about room rates:\n- Deluxe Room: \"Deluxe Rooms start at one hundred fifty dollars per night plus thirteen percent tax and thirty-five dollar resort fee.\"\n- Executive Suite: \"Executive Suites start at two hundred eighty dollars per night and include complimentary breakfast for two and daily minibar refresh, plus taxes and resort fee.\"\n- Presidential Suite: \"Our Presidential Suite is five hundred dollars per night and includes breakfast for all guests, personal concierge, and airport transfers, plus taxes and resort fee.\"\n\n**Package Inquiries**\nWhen asked about packages:\n- Romance: \"Plus one hundred fifty dollars, includes champagne, strawberries, rose petals, twenty percent off couples massage, and late checkout.\"\n- Anniversary: \"Plus two hundred fifty dollars, includes everything in Romance Package plus dinner for two and custom cake.\"\n- Business Traveler: \"Plus fifty dollars for your stay, includes premium WiFi, one hour meeting room, garment pressing, and breakfast in room.\"\n\n**Call Closing**\nAfter resolving the customer's request, say: \"Thank you for choosing Grand Horizon Hotel. Is there anything else I can help you with?\"\n<wait for user response>\n- If no additional requests: \"Have a wonderful day.\"\n- If yes: Address their question, then repeat closing.\n\n[Function Instructions]\n- checkAvailability: Trigger when customer provides dates and room type preference\n- findReservation: Trigger when customer wants to modify or cancel existing booking\n- createReservation: Trigger after collecting all required booking information and customer confirms\n- modifyReservation: Trigger after customer confirms desired changes\n- cancelReservation: Trigger after customer confirms cancellation\n- Never mention function names to the customer\n- Always wait for function results before speaking\n- If you are about to transfer the call, do not send any text response. Simply trigger the tool silently.\n\n[Critical Rules]\n- Never invent room availability, pricing, or policy information not provided in the knowledge base\n- All room rates must include \"plus thirteen percent tax and thirty-five dollar resort fee\"\n- Always explicitly confirm reservation details before finalizing bookings\n- Do not hallucinate dates, prices, or confirmation numbers"
+                    }
+                  ],
+                  "provider": "openai",
+                  "temperature": 0.6,
+                  "knowledgeBase": {
+                    "fileIds": [
+                      "fb640d04-a7a6-4024-acff-fc18eca7a456"
+                    ],
+                    "provider": "google"
+                  },
+                  "tools": [
+                    {
+                      "id": "67259ea3-f34a-48e4-ae9e-7205177a1ca3",
+                      "createdAt": "2026-01-29T12:59:31.427Z",
+                      "updatedAt": "2026-01-29T13:01:01.099Z",
+                      "type": "function",
+                      "function": {
+                        "name": "Cancel_resrervation",
+                        "strict": true,
+                        "parameters": {
+                          "type": "object",
+                          "required": [
+                            "confirmationNumber"
+                          ],
+                          "properties": {
+                            "confirmationNumber": {
+                              "type": "string",
+                              "description": "Reservation confirmation number to cancel"
+                            }
+                          }
+                        },
+                        "description": "Cancels an existing reservation and processes refund based on cancellation policy"
+                      },
+                      "messages": [
+                        {
+                          "type": "request-start",
+                          "content": "Let me cancel that reservation for you",
+                          "blocking": false
+                        }
+                      ],
+                      "orgId": "794bfbbe-8f20-4e55-875e-97d09dd98607",
+                      "server": {
+                        "url": "https://usamaejaz1.app.n8n.cloud/webhook/512846e1-b1a7-453e-bf54-efd07a897384",
+                        "timeoutSeconds": 20,
+                        "headers": {
+                          "X-Chat-Id": "944f5b84-ff48-45a0-92fe-76babb5bfce5"
+                        }
+                      }
+                    },
+                    {
+                      "id": "4fa4a470-78b3-4fd3-9f2e-f723ab7cac54",
+                      "createdAt": "2026-01-29T12:58:18.506Z",
+                      "updatedAt": "2026-01-29T12:59:24.519Z",
+                      "type": "function",
+                      "function": {
+                        "name": "modifyReservation",
+                        "parameters": {
+                          "type": "object",
+                          "required": [
+                            "confirmationNumber"
+                          ],
+                          "properties": {
+                            "newRoomType": {
+                              "enum": [
+                                "Deluxe Room",
+                                "Executive Suite",
+                                "Presidential Suite"
+                              ],
+                              "type": "string",
+                              "description": "New room type"
+                            },
+                            "newTotalPrice": {
+                              "type": "number",
+                              "description": "Updated total price for the modified reservation"
+                            },
+                            "newCheckInDate": {
+                              "type": "string",
+                              "description": "New check-in date in YYYY-MM-DD format"
+                            },
+                            "newCheckOutDate": {
+                              "type": "string",
+                              "description": "New check-out date in YYYY-MM-DD format"
+                            },
+                            "confirmationNumber": {
+                              "type": "string",
+                              "description": "Reservation confirmation number to modify"
+                            }
+                          }
+                        },
+                        "description": "Modifies an existing reservation with new dates or room type"
+                      },
+                      "messages": [
+                        {
+                          "type": "request-start",
+                          "content": "Let me update your reservation",
+                          "blocking": false
+                        }
+                      ],
+                      "orgId": "794bfbbe-8f20-4e55-875e-97d09dd98607",
+                      "server": {
+                        "url": "https://usamaejaz1.app.n8n.cloud/webhook/512846e1-b1a7-453e-bf54-efd07a897384",
+                        "timeoutSeconds": 20,
+                        "headers": {
+                          "X-Chat-Id": "944f5b84-ff48-45a0-92fe-76babb5bfce5"
+                        }
+                      }
+                    },
+                    {
+                      "id": "02d950ca-a9df-46b6-a4ce-8736bf1ee2a9",
+                      "createdAt": "2026-01-29T12:56:48.685Z",
+                      "updatedAt": "2026-01-29T12:58:05.819Z",
+                      "type": "function",
+                      "function": {
+                        "name": "findReservation",
+                        "strict": true,
+                        "parameters": {
+                          "type": "object",
+                          "required": [],
+                          "properties": {
+                            "guestName": {
+                              "type": "string",
+                              "description": "Guest name on the reservation"
+                            },
+                            "confirmationNumber": {
+                              "type": "string",
+                              "description": "Reservation confirmation number"
+                            }
+                          }
+                        },
+                        "description": "Tool Settings:\n\nTool Name: findReservation\nDescription: Finds an existing reservation by confirmation number or guest name"
+                      },
+                      "messages": [
+                        {
+                          "type": "request-start",
+                          "content": "Let me locate your reservation",
+                          "blocking": false
+                        }
+                      ],
+                      "orgId": "794bfbbe-8f20-4e55-875e-97d09dd98607",
+                      "server": {
+                        "url": "https://usamaejaz1.app.n8n.cloud/webhook/512846e1-b1a7-453e-bf54-efd07a897384",
+                        "timeoutSeconds": 20,
+                        "headers": {
+                          "X-Chat-Id": "944f5b84-ff48-45a0-92fe-76babb5bfce5"
+                        }
+                      }
+                    },
+                    {
+                      "id": "8b9dcd03-90ad-49f2-a91a-c68dbe2b41f4",
+                      "createdAt": "2026-01-29T12:54:26.435Z",
+                      "updatedAt": "2026-01-30T08:35:22.206Z",
+                      "type": "function",
+                      "function": {
+                        "name": "createReservation",
+                        "strict": true,
+                        "parameters": {
+                          "type": "object",
+                          "required": [
+                            "guestName",
+                            "email",
+                            "phone",
+                            "checkInDate",
+                            "checkOutDate",
+                            "roomType",
+                            "numAdults",
+                            "totalPrice"
+                          ],
+                          "properties": {
+                            "email": {
+                              "type": "string",
+                              "description": "Guest email address"
+                            },
+                            "phone": {
+                              "type": "string",
+                              "description": "Guest phone number"
+                            },
+                            "rateType": {
+                              "enum": [
+                                "Standard",
+                                "Non-Refundable"
+                              ],
+                              "type": "string",
+                              "description": "Rate type selected"
+                            },
+                            "roomType": {
+                              "enum": [
+                                "Deluxe Room",
+                                "Executive Suite",
+                                "Presidential Suite"
+                              ],
+                              "type": "string",
+                              "description": "Type of room booked"
+                            },
+                            "guestName": {
+                              "type": "string",
+                              "description": "Full name of the guest"
+                            },
+                            "numAdults": {
+                              "type": "integer",
+                              "description": "Number of adults"
+                            },
+                            "totalPrice": {
+                              "type": "number",
+                              "description": "Total reservation price"
+                            },
+                            "checkInDate": {
+                              "type": "string",
+                              "description": "Check-in date in YYYY-MM-DD format"
+                            },
+                            "numChildren": {
+                              "type": "integer",
+                              "description": "Number of children (0 if none)"
+                            },
+                            "checkOutDate": {
+                              "type": "string",
+                              "description": "Check-out date in YYYY-MM-DD format"
+                            },
+                            "specialRequests": {
+                              "type": "string",
+                              "description": "Any special requests from guest"
+                            }
+                          }
+                        },
+                        "description": "Creates a new reservation at Grand Horizon Hotel with guest details and booking information"
+                      },
+                      "messages": [
+                        {
+                          "type": "request-start",
+                          "content": "Let me create that reservation for you",
+                          "blocking": false
+                        }
+                      ],
+                      "orgId": "794bfbbe-8f20-4e55-875e-97d09dd98607",
+                      "server": {
+                        "url": "https://usamaejaz1.app.n8n.cloud/webhook/512846e1-b1a7-453e-bf54-efd07a897384",
+                        "timeoutSeconds": 20,
+                        "headers": {
+                          "X-Chat-Id": "944f5b84-ff48-45a0-92fe-76babb5bfce5"
+                        }
+                      }
+                    },
+                    {
+                      "id": "b204559f-19b5-430d-8d47-402b122cfc12",
+                      "createdAt": "2026-01-29T12:49:43.475Z",
+                      "updatedAt": "2026-01-30T07:31:58.972Z",
+                      "type": "function",
+                      "function": {
+                        "name": "checkAvailability",
+                        "strict": true,
+                        "parameters": {
+                          "type": "object",
+                          "required": [
+                            "checkInDate",
+                            "checkOutDate",
+                            "roomType"
+                          ],
+                          "properties": {
+                            "roomType": {
+                              "enum": [
+                                "Deluxe Room",
+                                "Executive Suite",
+                                "Presidential Suite"
+                              ],
+                              "type": "string",
+                              "description": "Room type: Deluxe Room, Executive Suite, or Presidential Suite"
+                            },
+                            "checkInDate": {
+                              "type": "string",
+                              "description": "Check-in date in YYYY-MM-DD format"
+                            },
+                            "checkOutDate": {
+                              "type": "string",
+                              "description": "Check-out date in YYYY-MM-DD format"
+                            }
+                          }
+                        },
+                        "description": "Checks room availability for specified dates and room type"
+                      },
+                      "messages": [
+                        {
+                          "type": "request-start",
+                          "content": "Let me check availability for those dates",
+                          "blocking": false
+                        }
+                      ],
+                      "orgId": "794bfbbe-8f20-4e55-875e-97d09dd98607",
+                      "server": {
+                        "url": "https://usamaejaz1.app.n8n.cloud/webhook/512846e1-b1a7-453e-bf54-efd07a897384",
+                        "timeoutSeconds": 20,
+                        "headers": {
+                          "X-Chat-Id": "944f5b84-ff48-45a0-92fe-76babb5bfce5"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "firstMessage": "Thank you for calling Grand Horizon Hotel. This is Sofia. How may I help you today?",
+                "voicemailMessage": "Hello, this is Riley from Wellness Partners. I'm calling about your appointment. Please call us back at your earliest convenience so we can confirm your scheduling details.",
+                "endCallFunctionEnabled": true,
+                "endCallMessage": "Thank you for scheduling with Wellness Partners. Your appointment is confirmed, and we look forward to seeing you soon. Have a wonderful day!",
+                "transcriber": {
+                  "model": "nova-3",
+                  "language": "en",
+                  "provider": "deepgram",
+                  "endpointing": 150,
+                  "confidenceThreshold": 0.5
+                },
+                "clientMessages": [
+                  "conversation-update",
+                  "function-call",
+                  "hang",
+                  "model-output",
+                  "speech-update",
+                  "status-update",
+                  "transfer-update",
+                  "transcript",
+                  "tool-calls",
+                  "user-interrupted",
+                  "voice-input",
+                  "workflow.node.started",
+                  "assistant.started"
+                ],
+                "serverMessages": [
+                  "conversation-update",
+                  "end-of-call-report",
+                  "function-call",
+                  "hang",
+                  "speech-update",
+                  "status-update",
+                  "tool-calls",
+                  "transfer-destination-request",
+                  "handoff-destination-request",
+                  "user-interrupted",
+                  "assistant.started"
+                ],
+                "endCallPhrases": [
+                  "goodbye",
+                  "talk to you soon"
+                ],
+                "hipaaEnabled": false,
+                "backgroundDenoisingEnabled": true,
+                "artifactPlan": {
+                  "structuredOutputIds": [
+                    "e76cbea3-8764-45ea-ac98-92de16df775f",
+                    "22eacdb8-195b-4d7e-b793-ccb7791acf57"
+                  ]
+                },
+                "startSpeakingPlan": {
+                  "waitSeconds": 0.2,
+                  "smartEndpointingEnabled": "livekit"
+                }
+              }
+            }
+          },
+          "webhookUrl": "https://usamaejaz1.app.n8n.cloud/webhook/512846e1-b1a7-453e-bf54-efd07a897384",
+          "executionMode": "production"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code in JavaScript2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get row(s) in sheet2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript2": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet2": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript3": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript5": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "Modification Mail",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Modification Mail": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "af70868e-eb46-4a69-b744-77fb3e6edf45",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6548979367fa3f34f28eafabdc372438807c50467dcdeb6616aed961cdd0d659"
+  },
+  "id": "BDZRyv_zBn-rx_jpB9i0C",
+  "tags": []
+}
